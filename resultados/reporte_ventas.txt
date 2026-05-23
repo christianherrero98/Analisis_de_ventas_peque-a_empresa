@@ -1,0 +1,5 @@
+--- REPORTE DE RENDIMIENTO DE VENTAS ---
+Ventas totales del período  : $1,812,114.00
+Mes con mayor facturación   : 2024-09
+Día con el pico más alto    : 20/03/2024 ($8,960.00)
+-----------------------------------------
