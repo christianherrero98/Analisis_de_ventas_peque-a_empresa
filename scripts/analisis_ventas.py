@@ -41,3 +41,17 @@ monto_max = df.loc[idx_max, 'sales_amount']
 print(f"\n=== DÍA CON MAYOR VOLUMEN DE VENTAS ===")
 print(f"Fecha: {dia_max}")
 print(f"Monto: ${monto_max:,.2f}")
+
+# -------------------------------------------------------------
+# INDICADOR 3 - MES CON MEJORES VENTAS
+# Agrupa por mes y determina cuál tuvo mayor facturación
+# Responde al requerimiento: VENTAS-21
+# -------------------------------------------------------------
+ventas_por_mes = df.groupby('mes')['sales_amount'].sum()
+mes_mejor = ventas_por_mes.idxmax()
+monto_mes = ventas_por_mes.max()
+print(f"\n=== MES CON MEJORES VENTAS ===")
+print(f"Mes: {mes_mejor}")
+print(f"Total: ${monto_mes:,.2f}")
+print(f"\n=== VENTAS POR MES ===")
+print(ventas_por_mes)
