@@ -55,3 +55,38 @@ print(f"Mes: {mes_mejor}")
 print(f"Total: ${monto_mes:,.2f}")
 print(f"\n=== VENTAS POR MES ===")
 print(ventas_por_mes)
+
+# -------------------------------------------------------------
+# INDICADOR 4 - GRÁFICO DE EVOLUCIÓN Y REPORTE
+# Genera gráfico de barras con evolución mensual de ventas
+# Exporta reporte de resultados en archivo de texto
+# Responde al requerimiento: VENTAS-22
+# -------------------------------------------------------------
+os.makedirs('resultados', exist_ok=True)
+
+plt.figure(figsize=(12, 6))
+ventas_por_mes.plot(kind='bar', color='steelblue', edgecolor='black')
+plt.title('Evolución de Ventas Mensuales - 2024', fontsize=14)
+plt.xlabel('Mes')
+plt.ylabel('Total Ventas ($)')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.savefig('resultados/grafico_ventas.png')
+plt.show()
+print("\n=== GRÁFICO GUARDADO EN /resultados ===")
+
+# -------------------------------------------------------------
+# EXPORTAR REPORTE DE RESULTADOS
+# Se genera archivo de texto con los indicadores calculados
+# -------------------------------------------------------------
+reporte = f"""--- REPORTE DE RENDIMIENTO DE VENTAS ---
+Ventas totales del período  : ${ventas_totales:,.2f}
+Mes con mayor facturación   : {mes_mejor}
+Día con el pico más alto    : {dia_max} (${monto_max:,.2f})
+-----------------------------------------"""
+
+with open('resultados/reporte_ventas.txt', 'w') as f:
+    f.write(reporte)
+
+print("\n=== REPORTE GUARDADO EN /resultados ===")
+print(reporte)
